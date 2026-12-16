@@ -162,6 +162,7 @@ export default async function({login, graphql, rest, data, q, queries, imports, 
               console.debug(`metrics/compute/${login}/base > failed to retrieve repositories, cannot halve batch anymore`)
               throw error
             }
+            pushed = -1
             continue
           }
           const {[account]: {[type]: {edges = [], nodes = []} = {}}} = request
@@ -169,7 +170,7 @@ export default async function({login, graphql, rest, data, q, queries, imports, 
           data.user[type].nodes.push(...nodes)
           pushed = nodes.length
           console.debug(`metrics/compute/${login}/base > retrieved ${pushed} ${type} after ${cursor}`)
-          if (pushed < repositories) {
+          if (pushed < Math.min(repositories, {user: _batch, organization: Math.min(25, _batch)}[account])) {
             console.debug(`metrics/compute/${login}/base > retrieved less repositories than expected, probably no more to fetch`)
             break
           }
