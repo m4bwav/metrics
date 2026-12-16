@@ -1,2 +1,3 @@
 FROM ghcr.io/lowlighter/metrics:v3.34
 COPY source/plugins/base/index.mjs /metrics/source/plugins/base/index.mjs
+COPY source/plugins/lines/index.mjs /metrics/source/plugins/lines/index.mjs
