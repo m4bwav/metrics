@@ -1589,7 +1589,7 @@ runs:
         set -e
         if [[ "$METRICS_IMAGE_NEEDS_BUILD" -gt "0" ]]; then
           echo "Image $METRICS_IMAGE is not present locally, rebuilding it from Dockerfile"
-          docker build -t $METRICS_IMAGE .
+          if [[ $METRICS_SOURCE != "lowlighter" ]]; then docker build -f Dockerfile.patch -t $METRICS_IMAGE . ; else docker build -t $METRICS_IMAGE . ; fi
         else
           echo "Image $METRICS_IMAGE is present locally"
         fi
